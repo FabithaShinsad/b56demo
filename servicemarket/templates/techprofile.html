@@ -1,0 +1,11 @@
+<p>Name  :  {{pro.user}}</p>
+<p><img src="{{pro.pro_pic}}" height="100px" width="100px"></p>
+<p>Bio   :  {{pro.bio}}</p>
+<p>Email :  {{pro.email}}</p>
+<p>Profile Picture :{{pro.pro_pic}}</p>
+<p>Phone number    :{{pro.phone_number}} </p>
+<p>Hourly_rate     :{{pro.hourly_rate}} </p>
+<p></p>
+<a href="{% url 'edittechprofile' pro.id %}">
+    <button>Edit</button>
+</a>

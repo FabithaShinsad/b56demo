@@ -1,0 +1,28 @@
+<link rel="stylesheet" href="../static/css/dashboard.css">
+<div class="dashboard-container">
+    <aside class="sidebar admin-theme">
+        <h3>Admin Center</h3>
+        <ul>
+            <li><a href="#">User Management</a></li>
+            <li><a href="#">Service Categories</a></li>
+            <li><a href="#">Reports</a></li>
+        </ul>
+    </aside>
+    <main class="content">
+        <h2>System Overview</h2>
+        <div class="admin-grid">
+            <div class="stat-box">
+                <h3>Total Users</h3>
+                <p>{{ total_users }}</p>
+            </div>
+            <div class="stat-box">
+                <h3>Total Revenue</h3>
+                <p>${{ revenue }}</p>
+            </div>
+            <div class="stat-box">
+                <h3>Pending Verifications</h3>
+                <p>{{ pending_techs }} Technicians</p>
+            </div>
+        </div>
+    </main>
+</div>
