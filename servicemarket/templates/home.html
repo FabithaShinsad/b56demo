@@ -1,0 +1,27 @@
+{% extends 'index.html' %}
+{%block link%}
+<link rel="stylesheet" href="../static/css/home.css">
+{%endblock%}
+{% block code %}
+<!-- Hero Section with Search Bar (from base.html or unique to home) -->
+ <div class="home">
+      
+<section class="hero">
+    <h1>Find the perfect technical services for your home</h1>
+</section>
+
+<!-- Category Display Section -->
+<section class="categories-grid">
+
+    <div class="grid-container">
+        {% for category in cat %}
+            <div class="category-card">
+                <h3>{{ category.name }}</h3>
+                <!-- <p>{{ category.description|truncatewords:15 }}</p> -->
+                <a href="{% url 'categorydetails' category.id %}" class="btn-view">Explore</a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+</div>
+{% endblock %}

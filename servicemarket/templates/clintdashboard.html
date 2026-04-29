@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="../static/css/dashboard.css">
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <h3>Client Portal</h3>
+        <ul>
+            <li><a href="#" class="active">My Requests</a></li>
+            <li><a href="{% url 'home' %}">Book New Service</a></li>
+            <li><a href="#">Payment History</a></li>
+        </ul>
+    </aside>
+    <main class="content">
+        <div class="header">
+            <h2>Welcome, {{ user.username }}</h2>
+            <p>Track your home service requests here.</p>
+        </div>
+        <div class="stats">
+            <div class="card"><h4>Active</h4><p>{{ active_count }}</p></div>
+            <div class="card"><h4>Completed</h4><p>{{ completed_count }}</p></div>
+        </div>
+        <div class="table-box">
+            <h3>Recent Bookings</h3>
+            <table>
+                <tr><th>Service</th><th>Technician</th><th>Status</th></tr>
+                {% for b in bookings %}
+                <tr>
+                    <td>{{ b.category.name }}</td>
+                    <td>{{ b.technician.username|default:"Searching..." }}</td>
+                    <td><span class="badge {{ b.status|lower }}">{{ b.status }}</span></td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </main>
+</div>
+
